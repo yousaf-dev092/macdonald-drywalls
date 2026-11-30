@@ -1,0 +1,31 @@
+# MacDonald Drywall — Apache / LiteSpeed settings for cPanel hosting
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Serve JS modules with the right type (some older servers default to text/plain)
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # CSS + JS: always revalidate (cheap 304s) so visitors never run a mix of old and
+  # new files after an update, which breaks animations and can hide content.
+  <FilesMatch "\.(css|js|mjs)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Images and icons: cache for a week
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>

@@ -1,0 +1,17 @@
+# Server secrets: never commit the real form settings (database password)
+api/config.php
+private/
+
+# Upload packages built for hosting
+*.zip
+
+# Local tool settings
+.claude/settings.local.json
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/

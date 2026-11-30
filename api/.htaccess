@@ -1,0 +1,7 @@
+# Protect the form backend folder (Apache / LiteSpeed — standard on cPanel)
+Options -Indexes
+
+# Never serve the settings file or the sample
+<FilesMatch "^(config|config\.sample)\.php$">
+  Require all denied
+</FilesMatch>
