@@ -3,6 +3,22 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Files that only belong in the GitHub repository (deployed by Hostinger's Git feature):
+# answer "not found" so visitors can't read them.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Hidden folders and files such as .git/, .claude/, .gitignore
+  # (/.well-known/ stays reachable: SSL certificate checks use it)
+  RewriteRule "(^|/)\.(?!well-known(/|$))" - [R=404,L]
+  # Folders and files that are only for development
+  RewriteRule "^(database|private)(/|$)" - [R=404,L]
+  RewriteRule "^(README\.md|start-preview\.bat|netlify\.toml)$" - [R=404,L]
+</IfModule>
+# Fallback if mod_rewrite is unavailable: refuse these file types anywhere on the site
+<FilesMatch "\.(md|bat|toml|sql|zip|log|sh|ps1)$">
+  Require all denied
+</FilesMatch>
+
 # Serve JS modules with the right type (some older servers default to text/plain)
 <IfModule mod_mime.c>
   AddType text/javascript .js .mjs
